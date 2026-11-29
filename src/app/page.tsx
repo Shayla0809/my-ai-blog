@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Rocket, Sparkles, BookOpen, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Rocket, Sparkles, BookOpen, CheckCircle2, ExternalLink, FileText } from "lucide-react";
 import { getAllPosts } from "@/lib/posts";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio";
 
@@ -15,7 +15,7 @@ export default function HomePage() {
           <div className="space-y-5 max-w-2xl">
             <div className="inline-flex items-center gap-2 neo-badge bg-white px-3 py-1 text-sm font-black">
               <Sparkles className="w-4 h-4" />
-              <span>AI 编程 25 项目实战打卡中 · P01 启航</span>
+              <span>AI 编程 25 项目实战打卡中 · P01 已上线 / P02 进行中</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-[1.15]">
@@ -28,7 +28,7 @@ export default function HomePage() {
 
             <p className="text-base sm:text-lg font-bold text-zinc-900 leading-relaxed">
               你好，我是 <strong>ZSx</strong>。这里是我的 AI 编程实战博客与作品集主页——
-              专注拆解真实产品从「需求 → 架构 → 开发 → 支付/SEO → 线上发布」的完整工程流程。
+              每个上线项目都配有<strong>保姆级从 0 到 1 深度复盘（含完整提示词、操作步骤与真实踩坑解法）</strong>。
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
@@ -45,7 +45,7 @@ export default function HomePage() {
                   className="neo-btn bg-white hover:bg-[#4ECDC4] px-5 py-3 font-black inline-flex items-center gap-2"
                 >
                   <BookOpen className="w-5 h-5" />
-                  阅读最新复盘
+                  阅读 P01 保姆级实战复盘
                 </Link>
               )}
             </div>
@@ -54,14 +54,14 @@ export default function HomePage() {
           {/* 右侧实时战绩撞色小卡组 */}
           <div className="grid grid-cols-2 gap-4 shrink-0 lg:w-72">
             <div className="neo-card bg-[#4ECDC4] p-4">
-              <p className="text-xs font-black uppercase tracking-wider">实战大项目</p>
-              <p className="text-3xl font-black mt-1">25 个</p>
-              <p className="text-xs font-bold mt-1">覆盖 6 大实战阶段</p>
+              <p className="text-xs font-black uppercase tracking-wider">已上线 / 总目标</p>
+              <p className="text-3xl font-black mt-1">1 / 25</p>
+              <p className="text-xs font-bold mt-1">P01 已上线 · P02 开发中</p>
             </div>
             <div className="neo-card bg-[#FF70A6] p-4">
               <p className="text-xs font-black uppercase tracking-wider">拆解小任务</p>
-              <p className="text-3xl font-black mt-1">142 步</p>
-              <p className="text-xs font-bold mt-1">飞书看板同步打勾</p>
+              <p className="text-3xl font-black mt-1">11 / 142</p>
+              <p className="text-xs font-bold mt-1">飞书看板自动打勾</p>
             </div>
             <div className="neo-card bg-[#C084FC] p-4 col-span-2">
               <div className="flex items-center justify-between">
@@ -69,26 +69,26 @@ export default function HomePage() {
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <p className="font-black text-sm mt-2">
-                Next.js · Tailwind · Supabase · DeepSeek · Vercel · Cloudflare
+                Next.js · Tailwind · Supabase · DeepSeek · Cloudflare · Chrome MV3
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 最新实战博客文章 */}
+      {/* 最新实战博客文章（关联项目复盘） */}
       <section className="space-y-6">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-black flex items-center gap-3">
             <span className="neo-badge bg-[#4ECDC4] px-3 py-1 text-base">BLOG</span>
-            最新流程笔记与实战复盘
+            项目深度实战复盘（含提示词与全步骤）
           </h2>
           <span className="font-extrabold text-sm bg-white neo-badge px-3 py-1">
             共 {posts.length} 篇
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((post) => (
             <Link
               key={post.slug}
@@ -97,10 +97,17 @@ export default function HomePage() {
             >
               <div>
                 <div
-                  className="px-5 py-3 border-b-[3px] border-black flex items-center justify-between font-black text-xs"
+                  className="px-5 py-3 border-b-[3px] border-black flex items-center justify-between gap-2 font-black text-xs"
                   style={{ backgroundColor: post.color }}
                 >
-                  <span>{post.category}</span>
+                  <div className="flex items-center gap-2">
+                    {post.projectId && (
+                      <span className="bg-black text-[#FFE600] px-2 py-0.5">
+                        关联 {post.projectId}
+                      </span>
+                    )}
+                    <span>{post.category}</span>
+                  </div>
                   <span>{post.date}</span>
                 </div>
                 <div className="p-5 space-y-3">
@@ -115,7 +122,7 @@ export default function HomePage() {
               <div className="px-5 py-3.5 border-t-[2px] border-black/15 flex items-center justify-between text-sm font-black">
                 <span>约 {post.readTime}</span>
                 <span className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  阅读全文 <ArrowRight className="w-4 h-4" />
+                  看完整复盘 <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
             </Link>
@@ -123,7 +130,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 我的 AI 实战作品集预览 */}
+      {/* 我的 AI 实战作品集预览（带直达复盘 + 线上演示按钮） */}
       <section className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl font-black flex items-center gap-3">
@@ -169,15 +176,40 @@ export default function HomePage() {
                   {proj.summary}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t-2 border-dashed border-black/20">
-                {proj.stack.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-bold bg-[#FFFDF5] border border-black px-2 py-0.5"
-                  >
-                    #{tag}
-                  </span>
-                ))}
+              <div className="space-y-3 pt-2 border-t-2 border-dashed border-black/20">
+                <div className="flex flex-wrap gap-1.5">
+                  {proj.stack.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs font-bold bg-[#FFFDF5] border border-black px-2 py-0.5"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+                {(proj.reviewSlug || proj.liveUrl) && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {proj.reviewSlug && (
+                      <Link
+                        href={`/posts/${proj.reviewSlug}`}
+                        className="neo-btn bg-[#FFE600] hover:bg-[#FF9F1C] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        深度复盘教程
+                      </Link>
+                    )}
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="neo-btn bg-[#4ECDC4] hover:bg-[#38b2ac] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                      >
+                        在线体验 <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           ))}

@@ -7,6 +7,8 @@ export interface PortfolioProject {
   status: "已上线" | "进行中" | "计划中";
   accent: string;
   liveUrl?: string;
+  repoUrl?: string;
+  reviewSlug?: string;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -15,18 +17,20 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "个人博客 & AI 作品集主页",
     stage: "阶段 0 · 上线闭环",
     summary: "新粗野主义撞色卡片风个人博客，打通本地开发 → GitHub → Cloudflare 自动部署。",
-    stack: ["Next.js", "Tailwind CSS", "Markdown", "Cloudflare"],
+    stack: ["Next.js 15", "Tailwind v4", "Markdown", "Cloudflare"],
     status: "已上线",
     accent: "#FFE600",
     liveUrl: "https://my-ai-blog.673820814.workers.dev/",
+    repoUrl: "https://github.com/Shayla0809/my-ai-blog",
+    reviewSlug: "p01-neobrutalism-blog-deep-dive",
   },
   {
     id: "P02",
     name: "上班摸鱼神器 Chrome 插件",
     stage: "阶段 1 · 前端与插件",
-    summary: "一键将知乎页面伪装为飞书云文档样式的 Manifest V3 浏览器扩展。",
-    stack: ["Chrome Extension", "Manifest V3", "CSS"],
-    status: "计划中",
+    summary: "一键将知乎页面伪装为飞书云文档样式的 Manifest V3 浏览器扩展（含复制答案与侧边栏）。",
+    stack: ["Chrome Extension", "Manifest V3", "Side Panel"],
+    status: "进行中",
     accent: "#4ECDC4",
   },
   {

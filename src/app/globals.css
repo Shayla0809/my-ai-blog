@@ -133,3 +133,14 @@ body {
   margin: 1.25rem 0;
   font-weight: 600;
 }
+
+.prose-neo hr {
+  border: none;
+  border-top: 3px dashed #111111;
+  margin: 2rem 0;
+}
+
+.prose-neo strong {
+  font-weight: 900;
+  color: #000000;
+}

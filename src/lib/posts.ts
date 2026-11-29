@@ -12,6 +12,10 @@ export interface PostMeta {
   category: string;
   color: string;
   readTime: string;
+  projectId?: string;
+  projectName?: string;
+  liveUrl?: string;
+  repoUrl?: string;
 }
 
 export interface Post extends PostMeta {
@@ -38,6 +42,10 @@ export function getAllPosts(): PostMeta[] {
       category: String(data.category || "AI 编程"),
       color: String(data.color || "#FFE600"),
       readTime: String(data.readTime || "3 分钟"),
+      projectId: data.projectId ? String(data.projectId) : undefined,
+      projectName: data.projectName ? String(data.projectName) : undefined,
+      liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
+      repoUrl: data.repoUrl ? String(data.repoUrl) : undefined,
     };
   });
 
@@ -60,6 +68,10 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     category: String(data.category || "AI 编程"),
     color: String(data.color || "#FFE600"),
     readTime: String(data.readTime || "3 分钟"),
+    projectId: data.projectId ? String(data.projectId) : undefined,
+    projectName: data.projectName ? String(data.projectName) : undefined,
+    liveUrl: data.liveUrl ? String(data.liveUrl) : undefined,
+    repoUrl: data.repoUrl ? String(data.repoUrl) : undefined,
     contentHtml: processedContent.toString(),
   };
 }

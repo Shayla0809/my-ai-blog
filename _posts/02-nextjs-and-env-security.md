@@ -2,9 +2,13 @@
 title: "3 分钟看懂 Next.js 目录结构与 .env 安全红线（P01-02 笔记）"
 excerpt: "以后 80% 的 AI 全栈项目都是这套结构：一张清单记住前端页面放哪、后端 API 放哪、密钥绝对不能放哪。"
 date: "2026-11-27"
-category: "核心认知"
+category: "基础速查"
 color: "#4ECDC4"
 readTime: "4 分钟"
+projectId: "P01"
+projectName: "个人博客 & AI 作品集主页"
+liveUrl: "https://my-ai-blog.673820814.workers.dev/"
+repoUrl: "https://github.com/Shayla0809/my-ai-blog"
 ---
 
 ## 1. 什么是前后端分离？（一句话听懂）

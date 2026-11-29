@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowLeft, ExternalLink, Sparkles, FileText, Code2 } from "lucide-react";
 import { PORTFOLIO_PROJECTS } from "@/lib/portfolio";
 
 export default function PortfolioPage() {
@@ -15,7 +15,7 @@ export default function PortfolioPage() {
         </Link>
         <span className="neo-badge bg-[#4ECDC4] px-3 py-1 text-sm font-black inline-flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" />
-          每上线一个项目，立刻更新到这里
+          每个上线项目均关联保姆级复盘教程
         </span>
       </div>
 
@@ -25,7 +25,7 @@ export default function PortfolioPage() {
         </h1>
         <p className="font-bold text-zinc-900 max-w-2xl leading-relaxed">
           从浏览器插件、全栈数据库应用、无限画布与 AI Agent，到小程序、支付系统与出海 SEO——
-          这里展示我正在逐个构建并真正部署上线的 AI 实战产品。
+          点击卡片上的「深度复盘教程」，即可查看每个项目的完整提示词、每一步操作命令与避坑记录。
         </p>
       </div>
 
@@ -72,15 +72,39 @@ export default function PortfolioPage() {
                   </span>
                 ))}
               </div>
-              {proj.liveUrl && (
-                <a
-                  href={proj.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="neo-btn bg-[#FFE600] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
-                >
-                  在线体验 <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+              {(proj.reviewSlug || proj.liveUrl || proj.repoUrl) && (
+                <div className="flex flex-wrap gap-2">
+                  {proj.reviewSlug && (
+                    <Link
+                      href={`/posts/${proj.reviewSlug}`}
+                      className="neo-btn bg-[#FFE600] hover:bg-[#FF9F1C] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      深度复盘教程
+                    </Link>
+                  )}
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="neo-btn bg-[#4ECDC4] hover:bg-[#38b2ac] px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                    >
+                      在线体验 <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {proj.repoUrl && (
+                    <a
+                      href={proj.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="neo-btn bg-white hover:bg-zinc-100 px-3 py-1.5 text-xs font-black inline-flex items-center gap-1"
+                    >
+                      <Code2 className="w-3.5 h-3.5" />
+                      源码
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </div>
