@@ -61,10 +61,10 @@ export default function RootLayout({
             </div>
             <div className="flex items-center gap-3 text-sm font-bold">
               <span className="border-2 border-white px-3 py-1 bg-[#FF70A6] text-black">
-                P01 已启动
+                P01 已上线
               </span>
               <span className="border-2 border-white px-3 py-1 bg-[#4ECDC4] text-black">
-                Next.js + Vercel
+                Next.js + Cloudflare
               </span>
             </div>
           </div>
