@@ -50,10 +50,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: "P04",
-    name: "FlowCraft AI 官网 + DeepSeek V4.1 客服",
+    name: "FlowCraft AI 官网 + Dify RAG 客服",
     stage: "阶段 1 · 前端与插件",
-    summary: "简历级 AI SaaS 官网，服务端边缘代理隐藏密钥，支持 DeepSeek V4.1 思考/极速双模流式客服。",
-    stack: ["Next.js 15", "DeepSeek V4.1", "Cloudflare Workers"],
+    summary: "商业级 AI SaaS 官网，边缘代理集成 Dify RAG 知识库、DeepSeek V4.1 容灾降级与 n8n/飞书留资闭环。",
+    stack: ["Next.js 15", "Dify RAG", "DeepSeek V4.1", "Cloudflare Workers"],
     status: "已上线",
     accent: "#60A5FA",
     liveUrl: "https://flowcraft-ai-official.673820814.workers.dev/",

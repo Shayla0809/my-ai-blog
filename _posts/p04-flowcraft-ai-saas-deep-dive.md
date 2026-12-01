@@ -1,89 +1,81 @@
 ---
-title: "[P04 完整复盘] 10 分钟搭建可写进简历的 AI SaaS 官网 + DeepSeek V4.1 双模智能客服（含 Edge 代理与密钥隔离）"
-excerpt: "手把手复盘我的第 4 个上线项目 P04（对应课程 6.1）：如何把原课的 Dify iframe 升级为简历级前后端全栈架构，及时将过时的 DeepSeek R1 校准为 2026 最新 DeepSeek V4.1（deepseek-flash 1M 上下文 + 思考/极速双模切换），并避开 Cloudflare「构建变量 vs 运行时变量」经典坑。"
+title: "[P04 完整复盘] 从 Demo 到真实商业 SaaS：Next.js + Dify RAG 工作流 + DeepSeek V4.1 容灾双引擎 + 销售线索闭环"
+excerpt: "手把手复盘我的第 4 个上线项目 P04（对应课程 6.1）：如何摒弃简陋的 iframe 和测试感文案，打造表里如一的商业级 AI SaaS 官网——底层接入 Dify RAG 知识库工作流、DeepSeek V4.1 自动容灾降级、LLMOps 评价回传与 n8n/飞书留资转化，并彻底解决 Cloudflare keep_vars 密钥被清空的真实生产坑。"
 date: "2026-12-01"
 category: "P04 实战复盘"
 color: "#60A5FA"
-readTime: "10 分钟"
+readTime: "12 分钟"
 projectId: "P04"
-projectName: "FlowCraft AI 智流工坊 SaaS 官网 + DeepSeek V4.1 智能客服"
+projectName: "FlowCraft AI 智流工坊 SaaS 官网 + Dify RAG 智能客服"
 liveUrl: "https://flowcraft-ai-official.673820814.workers.dev/"
 repoUrl: "https://github.com/Shayla0809/flowcraft-ai-official"
 ---
 
-> **复盘说明**：这篇文章关联的是我的第 4 个上线项目——**[`[P04] FlowCraft AI 智流工坊` SaaS 官网](https://flowcraft-ai-official.673820814.workers.dev/)**。这是我做的**第一个带真实后端 `/api/chat` 接口、需要严格隔离 API Key** 的全栈 AI 产品，也是专门按“可直接写进个人简历”的标准打造的！
+> **复盘说明**：这篇文章关联的是我的第 4 个上线项目——**[`[P04] FlowCraft AI 智流工坊` 企业官网](https://flowcraft-ai-official.673820814.workers.dev/)**。这是我专门按照**“可直接写进个人简历、且经得起面试官深挖”**的标准打造的企业级全栈 AI 项目。
 
 ---
 
-## 一、课程时效性校准：为什么不照搬原课的 DeepSeek R1？
+## 一、为什么不照搬课程 `6.1`？做出来的 4 次架构与产品进化
 
-原课 `6.1` 录制于 **2025 年 2 月**，当时主流还是 `DeepSeek-R1 (deepseek-reasoner)` + Dify `<iframe>` 嵌套。但在我们 **2026 年 12 月** 实际开发时，去核对最新 DeepSeek 官方 API 文档（`api-docs.deepseek.com`）发现：
+原课 `6.1`（录于 2025/02）的做法是：英文模板汉化 + 在 Dify 里接火山方舟 DeepSeek R1 + 网页直接嵌一个 `<iframe>`。如果只做成那样，放在简历里很容易被面试官看出是“低代码套壳 Demo”。
 
-- 旧版 `deepseek-reasoner` 和 `deepseek-chat` 已经退役，全面升级为 **`deepseek-flash`**（`DeepSeek-V4.1-Flash-1017`，支持 **1M 超长上下文**、384K 输出、图像理解）和 **`deepseek-v4-pro`**；
-- 新架构不再靠切两个模型名来区分思考与直答，而是直接对 `deepseek-flash` 传入 **`thinking: { type: "enabled" | "disabled" }`** 即可一键切换「深度思考」与「极速直答」！
+因此我在实战中连续做了 **4 次关键进化**：
 
-> **核心工程原则**：学习老课程时，只学它的**架构思路与业务闭环**，具体用到的模型名、SDK、部署平台一定要按**当下最新官方文档**做校准！
+1. **时效性校准（2025 R1 → 2026 DeepSeek V4.1）**：核对 2026 年最新 DeepSeek 官方 API 文档，旧版 `deepseek-reasoner` 已退役，全面校准为 **`deepseek-flash`**（1M 上下文 + `thinking: { type: "enabled" | "disabled" }` 双模参数）。
+2. **拒绝丑陋的 iframe，自研边缘双引擎网关**：通过 Cloudflare Workers `/api/chat` 服务端代理调用 **Dify Chatflow API**，既把 `DIFY_API_KEY` 死死锁在服务端，又实现了 **Dify RAG 异常/超额时自动毫秒级降级至 DeepSeek V4.1** 的高可用容灾。
+3. **补全真实商业转化闭环**：
+   - 前端维护 `conversation_id` 实现多轮记忆，支持 **👍/👎** 回传 Dify `/messages/:id/feedbacks` 做 LLMOps 质量闭环；
+   - 对话中检测高意向词（企业版/私有化/报价/预约）自动弹出预约卡片，接入 `/api/lead` 支持分发给 **n8n Webhook / 飞书通知**。
+4. **“外紧内松”的商业级 UI 打磨**：绝对不在面向终端客户的官网 UI 上暴露“体验 Dify RAG”“已检索 3 条引用片段”“引擎切换”等内部测试字样——**所有复杂工程能力全部藏在后端，前端只呈现干净、可信的商业 SaaS 界面！**
 
 ---
 
-## 二、真实全栈架构（为什么能写进简历？）
-
-我没有偷懒嵌第三方 iframe，而是手写了一套同时兼容 **本地 Next.js** 与 **Cloudflare Workers 边缘计算** 的前后端分离架构：
+## 二、真实全栈架构图（面试可以直接画在白板上）
 
 ```text
-用户浏览器 (React ChatWidget)
-   │  POST /api/chat  { messages, thinking: true/false }
-   ▼
-服务端边缘代理 (本地走 Next.js route.ts / 线上走 Cloudflare src/worker.ts)
-   │  读取加密环境变量 DEEPSEEK_API_KEY（前端 F12 永远看不到密钥！）
-   │  注入 FlowCraft AI 产品知识库 System Prompt
-   ▼
-DeepSeek V4.1 官方接口 (https://api.deepseek.com/chat/completions)
-   │  返回 SSE 流式数据 (reasoning_content + content)
-   ▼
-前端实时渲染：可折叠「深度思考过程」卡片 + 流式打字机 Markdown 回复
+访客浏览器 (FlowCraft AI 商业官网 + 在线顾问弹窗 + 预约演示表单)
+   │
+   ├── POST /api/chat ──────────► Cloudflare Workers 边缘网关 (src/worker.ts)
+   │                                  ├─ 主引擎：Dify Chatflow API (RAG 切片检索 + 多轮记忆)
+   │                                  └─ 容灾兜底：DeepSeek V4.1 (deepseek-flash)
+   │
+   ├── POST /api/feedback ──────► Dify LLMOps 评价接口 (👍 like / 👎 dislike)
+   │
+   └── POST /api/lead ──────────► 销售线索网关 (生成工单号 LEAD-xxxxxx)
+                                      └─ 分发至 n8n Webhook / 飞书群通知
 ```
 
-### 核心文件清单
-- `src/lib/deepseek.ts`：统一流式转发引擎 + 产品知识库 Prompt（一份代码同时给 Next.js 和 Cloudflare Workers 复用）
-- `src/app/api/chat/route.ts`：本地 `npm run dev` 时使用的 Next.js 后端路由
-- `src/worker.ts` & `wrangler.jsonc`：线上 Cloudflare Workers 入口（`/api/chat` 走边缘函数，其余页面走 `./out` 静态资源托管）
-- `src/components/ChatWidget.tsx`：右下角悬浮客服弹窗（支持 **🧠 深度思考 / ⚡ 极速直答** 一键切换、预设快捷提问、思考链折叠、Markdown 渲染）
-- `src/app/page.tsx`：FlowCraft AI SaaS 官网（Hero + 核心能力 Bento Grid + 3 档订阅定价 + FAQ）
+### 核心代码结构
+- `docs/FlowCraft_AI_企业知识库手册.md`：上传至 Dify 知识库的真实产品与定价手册
+- `src/lib/dify.ts`：Dify Chatflow SSE 流解析、多轮记忆与 DeepSeek V4.1 自动降级网关
+- `src/lib/deepseek.ts`：DeepSeek V4.1 兜底流式处理器
+- `src/lib/lead.ts`：销售线索校验与 n8n / 飞书 Webhook 分发器
+- `src/worker.ts` & `wrangler.jsonc`：Cloudflare Workers 边缘全栈入口（含静态资源托管 `./out`）
 
 ---
 
-## 三、让 AI 一次写出的核心提示词（Prompt 模板）
+## 三、Dify RAG 工作流搭建 + 核心提示词（Prompt）
 
-```text
-请帮我在 projects/p04-ai-saas-official 目录下，搭建一个可直接放进简历的 AI SaaS 产品官网「FlowCraft AI（智流工坊）」+ DeepSeek V4.1 流式智能客服。
-
-【技术架构与安全要求】
-1. 前端：Next.js 15 + Tailwind CSS v4 暗黑质感 SaaS 风格（Hero、4卡片核心能力 Bento Grid、3档定价表、FAQ、右下角悬浮客服弹窗）。
-2. 后端代理（禁止前端直连大模型）：
-   - 抽离共享核心 src/lib/deepseek.ts，从环境变量读取 DEEPSEEK_API_KEY（默认模型 deepseek-flash，接口 https://api.deepseek.com），支持传入 thinking: { type: "enabled" | "disabled" }。
-   - 同时提供 Next.js 接口 src/app/api/chat/route.ts（本地开发用）与 Cloudflare Workers 入口 src/worker.ts + wrangler.jsonc（线上边缘部署用）。
-   - 做好 .gitignore，确保 .env.local 绝不提交到 GitHub。
-3. 客服弹窗交互（ChatWidget.tsx）：
-   - 实时解析 SSE 流里的 reasoning 和 content，上方提供可折叠的「深度思考过程 (DeepSeek V4.1)」卡片，下方渲染 Markdown 回答。
-   - 底部提供「🧠 深度思考 / ⚡ 极速直答」双模切换按钮与 3 个快捷提问按钮。
-```
+在 Dify 云端（`cloud.dify.ai`）创建 **Chatflow（对话流）**，画布只需 4 个节点：
+`用户输入` → `知识检索（选中 FlowCraft_AI_企业知识库手册.md）` → `LLM（上下文绑定 知识检索/result，开启内置记忆）` → `直接回复`。
 
 ---
 
-## 四、上线实战踩坑实录（价值千金的 2 个真实坑）
+## 四、踩坑实录：Cloudflare 上线必踩的 2 个隐形大坑
 
-1. **坑 1：`git push` 报错 `ERROR: Repository not found`**
-   - **原因**：本地 `git remote` 配成了 `flowcraft-ai-saas-official.git`，而 GitHub 建的仓库名是 `flowcraft-ai-official.git`。
-   - **解法**：`git remote set-url origin git@github.com:Shayla0809/flowcraft-ai-official.git` 修正后秒推成功。
-2. **坑 2：明明在 Cloudflare 配了 `DEEPSEEK_API_KEY`，线上客服还是报“未配置 Key”！**
-   - **原因**：Cloudflare Worker 的 `设置` 页面里有**两个**长得很像的变量区——下面挨着 `API 令牌 / 构建缓存` 的是 **「构建变量 (Build)」**（只在打包编译时有效），而网页上线后 `/api/chat` 读取的是页面上方的 **「运行时变量和密钥 (Runtime Variables and Secrets)」**！
-   - **解法**：把 `DEEPSEEK_API_KEY` 加到页面上方的 **「运行时变量和机密」** 里并保存部署，立刻返回 `HTTP 200` 流式回答！
+1. **坑 1：把密钥填进了「构建变量」，上线后接口永远报“未配置 Key”**
+   - **解法**：Cloudflare Worker 设置页有两处变量区——必须填在页面偏上方的 **「运行时变量和密钥 (Runtime Variables and Secrets)」**，下面的「构建变量」只在打包时有效。
+2. **坑 2：每次 `git push` 自动部署后，后台手动填的 `DEEPSEEK_API_KEY` 神秘消失！**
+   - **原因**：Cloudflare `npx wrangler deploy` 默认行为会清空控制台里手动添加的变量，除非在配置文件里显式声明保留。
+   - **解法**：在 `wrangler.jsonc` 中加上一行 **`"keep_vars": true`**，从此任何 `git push` 热更新都不会再抹掉线上密钥！
 
 ---
 
-## 五、简历亮点提炼（面试可直接这样讲）
+## 五、简历项目描述模板（可直接复制使用）
 
-> **FlowCraft AI — AI 工作流与智能客服 SaaS 平台（独立全栈开发 · 已上线）**  
-> - 基于 Next.js 15 与 Cloudflare Workers 实现静态前端 + 边缘 API 同域部署，通过服务端代理隔离 `DEEPSEEK_API_KEY` 防前端泄露；  
-> - 接入最新 DeepSeek V4.1（`deepseek-flash` 1M 上下文）SSE 流式接口，支持「深度思考链折叠展示 / 极速直答」双模实时切换与私有知识库问答。
+> **FlowCraft AI — 企业级 RAG 智能客服与获客 SaaS 平台（独立全栈开发 · 已上线）**  
+> - **技术栈**：Next.js 15、TypeScript、Tailwind CSS、Cloudflare Workers、Dify Chatflow、DeepSeek V4.1、n8n/飞书 Webhook  
+> - **核心工作**：  
+>   1. 基于 Dify 搭建私有知识库 RAG 检索对话流，并通过自研 Cloudflare Workers `/api/chat` 边缘代理隐藏 API Key、维护多轮 `conversation_id` 与 👍/👎 质量反馈闭环；  
+>   2. 设计双引擎高可用容灾机制，当外部编排接口异常或配额耗尽时毫秒级自动降级至 DeepSeek V4.1（`deepseek-flash`）；  
+>   3. 实现高意向关键词识别与销售留资表单，通过 `/api/lead` 联动 n8n / 飞书 Webhook 完成商机实时流转。
