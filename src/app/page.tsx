@@ -15,7 +15,7 @@ export default function HomePage() {
           <div className="space-y-5 max-w-2xl">
             <div className="inline-flex items-center gap-2 neo-badge bg-white px-3 py-1 text-sm font-black">
               <Sparkles className="w-4 h-4" />
-              <span>AI 编程 25 项目实战打卡中 · P01~P03 已上线</span>
+              <span>AI 编程 25 项目实战打卡中 · P01~P04 已上线</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-[1.15]">
@@ -55,12 +55,12 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-4 shrink-0 lg:w-72">
             <div className="neo-card bg-[#4ECDC4] p-4">
               <p className="text-xs font-black uppercase tracking-wider">已上线 / 总目标</p>
-              <p className="text-3xl font-black mt-1">3 / 25</p>
-              <p className="text-xs font-bold mt-1">P01 博客 · P02~03 插件</p>
+              <p className="text-3xl font-black mt-1">4 / 25</p>
+              <p className="text-xs font-bold mt-1">博客 · 2插件 · AI SaaS</p>
             </div>
             <div className="neo-card bg-[#FF70A6] p-4">
               <p className="text-xs font-black uppercase tracking-wider">拆解小任务</p>
-              <p className="text-3xl font-black mt-1">19 / 142</p>
+              <p className="text-3xl font-black mt-1">25 / 142</p>
               <p className="text-xs font-bold mt-1">飞书看板自动打勾</p>
             </div>
             <div className="neo-card bg-[#C084FC] p-4 col-span-2">
