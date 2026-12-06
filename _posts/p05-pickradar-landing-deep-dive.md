@@ -56,7 +56,27 @@ repoUrl: "https://github.com/Shayla0809/pickradar-landing"
 
 ---
 
-## 四、本项目收获总结
+## 四、这个 Skill 从哪来？以后做新网站怎么复用？
+
+### 1. Skill 的来历（不是现成抄来的，而是课程心法的工程化沉淀）
+这个 `high-converting-landing-page` Skill **不是第三方现成下载包**，而是在 P05 实战第 2 步时，结合课程 `5.4`（Agent Skills 三层加载机制）与 `6.8`（高转化落地页结构 + `taste-skill` / `emil-design-eng` 动效原则），**在本工作区亲手提炼并封装出来的专属 Skill**：
+- 存放路径：`.agents/skills/high-converting-landing-page/`（含 `SKILL.md` 与 `references/motion-rules.md`）。
+
+### 2. 后续做其他网站时怎么调用？
+- **在当前工作区（`AI_kejianxiazai`）内**：Antigravity 会自动发现它。做新项目时，只要在对话里显式点名即可（比靠关键词自动触发更稳）：
+  > `请使用 high-converting-landing-page Skill（@.agents/skills/high-converting-landing-page/SKILL.md），为【新产品名】先生成 DESIGN.md，再搭建 11 板块高转化落地页。`
+- **如果在全新独立仓库使用**：把 `.agents/skills/high-converting-landing-page/` 文件夹复制到新项目的 `.agents/skills/`，或者放到全局目录 `~/.gemini/antigravity/skills/`，所有项目都能直接调用。
+
+### 3. 后续还能应用在哪些项目 / 案例上？
+- **后续课程实战项目**：
+  - `P06`（草料二维码工具站）：用于工具首页的卖点引导、使用场景与 FAQ 转化区；
+  - `P08`（AI 工具导航站）：用于首屏定位（3 秒说清给谁用）与会员/提交引导区；
+  - `P16 ~ P24`（商业化与出海实战）：几乎所有带付费订阅（Pricing）、团队版对比、客户证言与支付闭环的 SaaS 官网都能直接套用这套 11 板块骨架。
+- **真实业务扩展场景**：独立开发者的微 SaaS 官网、Chrome 浏览器插件专属宣传页（例如为 `P02`、`P03` 单独做下载落地页）、新品内测 Waitlist 收集页、个人服务/咨询预约页等。
+
+---
+
+## 五、本项目收获总结
 
 - **学会了 Skill 复用思维**：不再靠“临时灵光一闪写 Prompt”，而是把经过验证的页面结构与审美标准沉淀成可版本化管理的 Skill 资产；
 - **打通“设计规范 → 代码生成 → 移动端验收 → Cloudflare 上线”闭环**：从 P01 的手工改造模板，进化到 P05 用规范驱动 AI 稳定产出商业级产品落地页。
