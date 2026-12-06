@@ -62,12 +62,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: "P05",
-    name: "AI + Skill 高转化产品落地页",
+    name: "PickRadar AI 高转化产品落地页",
     stage: "阶段 1 · 前端与插件",
-    summary: "沉淀高转化落地页设计 Skill，按规范快速生成高质感产品官网。",
-    stack: ["Agent Skills", "Tailwind CSS", "Vercel"],
-    status: "计划中",
+    summary: "沉淀 high-converting-landing-page Skill 与 DESIGN.md 规范，打造 11 段式 Light Editorial SaaS 落地页并上线。",
+    stack: ["Next.js 15", "Agent Skills", "Tailwind v4", "Cloudflare Workers"],
+    status: "已上线",
     accent: "#C084FC",
+    liveUrl: "https://pickradar-landing.673820814.workers.dev/",
+    repoUrl: "https://github.com/Shayla0809/pickradar-landing",
   },
   {
     id: "P06",
