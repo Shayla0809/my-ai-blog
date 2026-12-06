@@ -70,6 +70,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#C084FC",
     liveUrl: "https://pickradar-landing.673820814.workers.dev/",
     repoUrl: "https://github.com/Shayla0809/pickradar-landing",
+    reviewSlug: "p05-pickradar-landing-deep-dive",
   },
   {
     id: "P06",
