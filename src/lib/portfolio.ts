@@ -82,6 +82,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#FF9F1C",
     liveUrl: "https://qr-studio.673820814.workers.dev/",
     repoUrl: "https://github.com/Shayla0809/qr-studio",
+    reviewSlug: "p06-qr-studio-deep-dive",
   },
   {
     id: "P07",
