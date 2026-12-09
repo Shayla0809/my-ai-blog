@@ -74,12 +74,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: "P06",
-    name: "开源二开：复刻草料二维码",
+    name: "码匠 QRStudio（开源二开二维码工具站）",
     stage: "阶段 1 · 前端与插件",
-    summary: "基于 GitHub 优质开源项目二次开发美化版多类型二维码生成工具站。",
-    stack: ["Open Source", "QR Code", "UI Redesign"],
-    status: "计划中",
+    summary: "基于 MIT 开源库 qr-code-styling 与 Google Stitch 原型二开，支持自定义配色、码点/码眼风格、上传 Logo 与 PNG/SVG 导出。",
+    stack: ["Next.js 16", "qr-code-styling", "Google Stitch", "Cloudflare Workers"],
+    status: "已上线",
     accent: "#FF9F1C",
+    liveUrl: "https://qr-studio.673820814.workers.dev/",
+    repoUrl: "https://github.com/Shayla0809/qr-studio",
   },
   {
     id: "P07",
